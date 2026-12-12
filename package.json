@@ -1,0 +1,15 @@
+{
+  "name": "rag",
+  "private": true,
+  "description": "Knowledge retrieval: ingest documents, find evidence under permissions",
+  "scripts": {
+    "test": "go test ./...",
+    "build": "go build -o rag .",
+    "lint": "gofmt -l . && go vet ./...",
+    "ci": "pnpm run lint && pnpm run test",
+    "clean": "rm -rf rag bin",
+    "run:setup": "./scripts/run.sh",
+    "run:ingest": "go run . ingest workspace-docs",
+    "run:eval": "go run . eval config/golden/workspace-docs.yaml"
+  }
+}

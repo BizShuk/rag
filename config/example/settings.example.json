@@ -1,0 +1,27 @@
+{
+    "db_driver": "mysql",
+    "qdrant_host": "localhost",
+    "qdrant_port": 6334,
+    "qdrant_collection": "rag_children",
+    "embed_base_url": "http://localhost:11434/v1",
+    "embed_model": "bge-m3",
+    "embed_dim": 1024,
+    "embed_timeout_seconds": 120,
+    "search_candidates": 50,
+    "search_top_k": 5,
+    "log_level": "info",
+    "log_format": "text",
+    "kbs": {
+        "workspace-docs": {
+            "root": "~/projects",
+            "include": ["**/README.md", "**/AGENTS.md", "**/docs/**/*.md", "**/plans/**/*.md"],
+            "exclude": ["product/bizshuk.github.io/**", "research/relationship/**", "research/work/**"],
+            "skip_dirs": [".git", ".vim", ".agents", ".claude", "node_modules", "tmp", "third_party", "archive", "vendor", "picoclaw"],
+            "default_roles": ["dev"],
+            "restricted": [
+                {"path": "platform/identity/**", "roles": ["ops"]},
+                {"path": "platform/payment/**", "roles": ["ops"]}
+            ]
+        }
+    }
+}

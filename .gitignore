@@ -1,0 +1,8 @@
+/rag
+bin/
+tmp/
+*.log
+.env
+.env.local
+settings.local.json
+.DS_Store

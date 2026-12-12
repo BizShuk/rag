@@ -1,0 +1,5 @@
+# deployment.yml: rag
+#
+# 格式: platform/inf 的 skills/inf-spec/references/deployment.md.
+# M3 才部署到 liva; 目前只在本機執行.
+services: []

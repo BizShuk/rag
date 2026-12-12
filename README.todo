@@ -1,0 +1,15 @@
+# TODO
+
+內容, 驗收與回滾見 plans/2026-12-11-architecture-rag.md 第 6 節.
+
+- [ ] 決定 D3 (哪些文件可送外部 LLM)
+- [ ] 人工確認 golden set 100 題 (config/golden/workspace-docs.yaml)
+- [ ] M2 檢索品質: hybrid + rerank + 回答門檻
+- [ ] M3 權限與上線: ACL, search API, liva 部署, tracing
+- [ ] M4 有據回答: answer API + 輸入與輸出防護
+- [ ] M5 快取: artifact cache + semantic cache
+- [ ] M6 評估閉環: LLM judge, feedback, 回流 golden set
+
+## Archive
+
+- [x] 2026-12-12 M1 最短通路: 攝取, dense 檢索, golden 基準
