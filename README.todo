@@ -1,15 +1,45 @@
 # TODO
 
-內容, 驗收與回滾見 plans/2026-12-11-architecture-rag.md 第 6 節.
+內容, 驗收與回滾見 plans/2026-12-11-architecture-rag.md 第 6 節. 上一步驗收沒過就不開始下一步.
 
-- [ ] 決定 D3 (哪些文件可送外部 LLM)
+## 待人處理
+
+- [ ] 撤銷並重發 msghub 文件內的 ntfy token (若為真). 已 commit, 只刪文字無效
+  - ~/projects/data/msghub/plans/2026-07-15-feat3-mobile-approval.md:139
+  - ~/projects/data/msghub/docs/specs/2026-07-15-feat3-mobile-approval.md:140
 - [ ] 人工確認 golden set 100 題 (config/golden/workspace-docs.yaml)
-- [ ] M2 檢索品質: hybrid + rerank + 回答門檻
-- [ ] M3 權限與上線: ACL, search API, liva 部署, tracing
-- [ ] M4 有據回答: answer API + 輸入與輸出防護
-- [ ] M5 快取: artifact cache + semantic cache
+  - 先看 `./rag eval config/golden/workspace-docs.yaml` 列出的 23 題未進前 5; 其他文件也能回答的題目要修正標註
+  - 至少 30% 換成真實問句
+- [ ] 決定 D3: 哪些文件可送外部 LLM (未定之前 M4 不開始)
+
+## M2 檢索品質
+
+- [ ] BM25 (Qdrant `multilingual` tokenizer) + dense 各取 50, 以 RRF 合併取 50
+- [ ] `bge-reranker-v2-m3` 以 llama-server 在開發機執行, client 放 svc/upstream; 依 Parent 去重取 5
+- [ ] 以 reranker 分數校準回答門檻 (M1 的 cosine 分數在可答與不可答題重疊, 不能用)
+- [ ] 驗收: Recall@50 >= 0.95 (M1 0.867), Recall@5 >= 0.85 (M1 0.617), 20 題不可答至少拒 18 題, 權限洩漏 0; 前後對照寫回計畫
+
+## M3 權限與上線
+
+前置:
+
+- [ ] mac-server 的 embedding 與 rerank 服務可用: `/v1/embeddings`, `/v1/rerank` 回 200, 須帶 API key
+- [ ] 共用 MySQL 建立 `rag` database, 以 MySQL 跑完 ingest 與 eval (目前本機用 sqlite, MySQL 只在臨時容器驗證過)
+- [ ] 重量 liva 可用記憶體後部署 Qdrant (上限 1 GB)
+
+交付:
+
+- [ ] documents 與 search API, 取 Parent 時重驗權限與刪除狀態
+- [ ] trace, 指標, dashboard
+- [ ] 填 deployment.yml 並部署 liva
+- [ ] 驗收: 權限題洩漏 0, 刪除文件後下一次查詢查不到, search p95 <= 800 ms
+
+## 之後
+
+- [ ] M4 有據回答: answer API + 輸入與輸出防護 (等 D3)
+- [ ] M5 快取: query 與 rerank cache + semantic cache
 - [ ] M6 評估閉環: LLM judge, feedback, 回流 golden set
 
 ## Archive
 
-- [x] 2026-12-12 M1 最短通路: 攝取, dense 檢索, golden 基準
+- [x] 2026-12-12 M1 最短通路: 攝取, dense 檢索, golden 基準 (Recall@50 0.867, Recall@5 0.617)
